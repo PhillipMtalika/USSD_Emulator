@@ -1,32 +1,40 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
-import styled from "styled-components";
-import { IPhoneX } from "react-device-frames"; // Updated import
+import { useEffect, useState } from 'react';
+import { DeviceFrameset } from 'react-device-frameset';
+import 'react-device-frameset/styles/marvel-devices.min.css';
 
-const Container = styled.div`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background: #f0f0f0; // Adjust to your desired background color
-`;
+const App = () => {
+    const [isMounted, setIsMounted] = useState(false);
 
-const AppContent = styled.div`
-  // Add styles for your app content
-`;
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
 
-export default function Home() {
-  const [input, setInput] = useState('');
+    if (!isMounted) {
+        return (
+            <div className="flex justify-center items-center h-screen bg-gray-100">
+                Loading...
+            </div>
+        );
+    }
 
-  return (
-    <Container>
-      <IPhoneX>
-        <AppContent>
-          {/* Your content goes here */}
-        </AppContent>
-      </IPhoneX>
-    </Container>
-  );
-}
+    return (
+        <DeviceFrameset
+            device="iPhone X" 
+            landscape={false} // Set to true if you want landscape mode
+            width={375} // Example width for iPhone X in pixels
+            height={812} // Example height for iPhone X in pixels
+            zoom={1} // Optional zoom level; you can adjust as needed
+        >
+            <div className="flex flex-col items-center justify-center h-full">
+                <h1 className="text-2xl font-bold mb-4">Welcome to Kakupay USSD Simulator</h1>
+                <div className="w-full p-4 bg-white rounded-lg shadow-md">
+                    <p>Hello world</p>
+                </div>
+            </div>
+        </DeviceFrameset>
+    );
+};
+
+export default App;
