@@ -7,11 +7,10 @@ import "./globals.css";
 
 const App = () => {
     const [isMounted, setIsMounted] = useState(false);
-    const [ussdInput, setUssdInput] = useState("*3008#");
+    const [ussdInput, setUssdInput] = useState("*3008#"); 
     const [response, setResponse] = useState("Enter *3008# to start");
-    const [sessionId, setSessionId] = useState("17262298160127841");
+    const [sessionId, setSessionId] = useState(() => generateSessionId()); 
     const [isFirstRequest, setIsFirstRequest] = useState(true);
-
     useEffect(() => {
         setIsMounted(true);
     }, []);
@@ -31,7 +30,8 @@ const App = () => {
         }
 
         const requestBody = {
-            msisdn: "265994806520",
+            //msisdn: "265883156868",
+            msisdn: "265991187626",  //agent
             sessionid: sessionId,
             body: ussdInput,
             appKey: "123456789",
@@ -44,7 +44,6 @@ const App = () => {
         try {
             console.log("Sending request:", requestBody);
 
-            // Call the rewritten API path
             const response = await fetch("/api/ussd", {
                 method: "POST",
                 headers: {
@@ -69,9 +68,15 @@ const App = () => {
     };
 
     const handleCancel = () => {
-        setUssdInput("*3008#");
+        setUssdInput("*3008#"); // Reset to initial prompt
         setResponse("Enter *3008# to start");
         setIsFirstRequest(true);
+    };
+
+    // Helper function to format response as a list
+    const formatResponseAsList = (response: string) => {
+        const lines = response.split("\n");
+        return lines.map((line, index) => <li key={index} className="mb-1">{line}</li>);
     };
 
     return (
@@ -90,7 +95,13 @@ const App = () => {
                 >
                     {/* Response Section */}
                     <h2 className="text-lg font-semibold mb-2">Response</h2>
-                    <p className="text-gray-700 mb-4">{response}</p>
+                    {response.includes("\n") ? (
+                        <ul className="pl-0 list-none text-gray-700 mb-4">
+                            {formatResponseAsList(response)}
+                        </ul>
+                    ) : (
+                        <p className="text-gray-700 mb-4">{response}</p>
+                    )}
 
                     {/* Input Field */}
                     <input
@@ -120,6 +131,11 @@ const App = () => {
             </div>
         </DeviceFrameset>
     );
+};
+
+// Helper function to generate a unique session ID
+const generateSessionId = () => {
+    return Math.random().toString(36).substring(2, 18) + Date.now().toString(36);
 };
 
 export default App;

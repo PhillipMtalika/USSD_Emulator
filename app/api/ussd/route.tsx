@@ -5,7 +5,7 @@ export async function POST(req: Request) {
         const body = await req.json(); // Read the incoming request body
 
         // Send the data to the backend
-        const backendResponse = await fetch("http://192.168.98.94/ussd/app/index.php", {
+        const backendResponse = await fetch("http://192.168.98.93/ussd/app/index.php", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
